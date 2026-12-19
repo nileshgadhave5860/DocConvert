@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Tools\ImageToPdf\ImageToPdf.csproj" />
+    <ProjectReference Include="..\Tools\PdfToImage\PdfToImage.csproj" />
+    <ProjectReference Include="..\Tools\PdfToWord\PdfToWord.csproj" />
+    <ProjectReference Include="..\Tools\wordtopdf\wordtopdf.csproj" />
+    <ProjectReference Include="..\Tools\PowerPointToPdf\PowerPointToPdf.csproj" />
+    <ProjectReference Include="..\Tools\ExcelToPdf\ExcelToPdf.csproj" />
+    <ProjectReference Include="..\Tools\PdfToPowerPoint\PdfToPowerPoint.csproj" />
+    <ProjectReference Include="..\Tools\PdfToExcel\PdfToExcel.csproj" />
+    <ProjectReference Include="..\Tools\PdfToMarkdown\PdfToMarkdown.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

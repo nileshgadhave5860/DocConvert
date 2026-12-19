@@ -1,0 +1,7 @@
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\bin\Release\net10.0\.msCoverageSourceRootsMapping_api.Tests
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\bin\Release\net10.0\CoverletSourceRootsMapping_api.Tests
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\obj\Release\net10.0\api.Tests.csproj.AssemblyReference.cache
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\obj\Release\net10.0\api.Tests.GeneratedMSBuildEditorConfig.editorconfig
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\obj\Release\net10.0\api.Tests.AssemblyInfoInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\obj\Release\net10.0\api.Tests.AssemblyInfo.cs
+D:\AdvanceProject\DocConvert\Backend\Testcase\api.Tests\obj\Release\net10.0\api.Tests.csproj.CoreCompileInputs.cache

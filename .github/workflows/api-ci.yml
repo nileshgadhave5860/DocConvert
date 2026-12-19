@@ -1,0 +1,60 @@
+name: API CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Backend/**"
+      - ".github/workflows/api-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Backend/**"
+      - ".github/workflows/api-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build API
+        run: dotnet build Backend/api/api.csproj --configuration Release
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        test-project:
+          - Backend/Testcase/DocumentConversion.Tests/DocumentConversion.Tests.csproj
+          - Backend/Testcase/ImageToPdf.Tests/ImageToPdf.Tests.csproj
+          - Backend/Testcase/PdfOcr.Tests/PdfOcr.Tests.csproj
+          - Backend/Testcase/PdfOperations.Tests/PdfOperations.Tests.csproj
+          - Backend/Testcase/PdfOptimize.Tests/PdfOptimize.Tests.csproj
+          - Backend/Testcase/PdfSecurity.Tests/PdfSecurity.Tests.csproj
+          - Backend/Testcase/PdfSign.Tests/PdfSign.Tests.csproj
+          - Backend/Testcase/PdfToImage.Tests/PdfToImage.Tests.csproj
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test backend project
+        env:
+          TEST_PROJECT: ${{ matrix.test-project }}
+        run: dotnet test "$TEST_PROJECT" --configuration Release

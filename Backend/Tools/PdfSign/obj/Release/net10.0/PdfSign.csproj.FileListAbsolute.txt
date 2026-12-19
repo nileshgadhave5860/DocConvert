@@ -1,0 +1,12 @@
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\bin\Release\net10.0\PdfSign.deps.json
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\bin\Release\net10.0\PdfSign.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\bin\Release\net10.0\PdfSign.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.csproj.AssemblyReference.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.GeneratedMSBuildEditorConfig.editorconfig
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.AssemblyInfoInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.AssemblyInfo.cs
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.csproj.CoreCompileInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\refint\PdfSign.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\PdfSign.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfSign\obj\Release\net10.0\ref\PdfSign.dll

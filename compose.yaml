@@ -1,0 +1,19 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-7006}:8080"
+    volumes:
+      - docconvert-storage:/app/storage
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-7005}:80"
+    depends_on:
+      - backend
+
+volumes:
+  docconvert-storage:

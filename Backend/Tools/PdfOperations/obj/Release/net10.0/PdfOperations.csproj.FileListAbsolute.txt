@@ -1,0 +1,12 @@
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\bin\Release\net10.0\PdfOperations.deps.json
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\bin\Release\net10.0\PdfOperations.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\bin\Release\net10.0\PdfOperations.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.csproj.AssemblyReference.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.GeneratedMSBuildEditorConfig.editorconfig
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.AssemblyInfoInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.AssemblyInfo.cs
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.csproj.CoreCompileInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\refint\PdfOperations.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\PdfOperations.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\PdfOperations\obj\Release\net10.0\ref\PdfOperations.dll

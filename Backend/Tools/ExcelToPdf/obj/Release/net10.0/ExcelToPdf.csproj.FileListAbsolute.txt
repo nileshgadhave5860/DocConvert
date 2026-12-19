@@ -1,0 +1,15 @@
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\bin\Release\net10.0\ExcelToPdf.deps.json
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\bin\Release\net10.0\ExcelToPdf.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\bin\Release\net10.0\ExcelToPdf.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\bin\Release\net10.0\OfficeToPdf.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\bin\Release\net10.0\OfficeToPdf.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.csproj.AssemblyReference.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.GeneratedMSBuildEditorConfig.editorconfig
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.AssemblyInfoInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.AssemblyInfo.cs
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.csproj.CoreCompileInputs.cache
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.csproj.Up2Date
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\refint\ExcelToPdf.dll
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ExcelToPdf.pdb
+D:\AdvanceProject\DocConvert\Backend\Tools\ExcelToPdf\obj\Release\net10.0\ref\ExcelToPdf.dll

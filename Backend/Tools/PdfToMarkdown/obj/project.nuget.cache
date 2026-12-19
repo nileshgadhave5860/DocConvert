@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "NrVrqcMuzy4=",
+  "success": true,
+  "projectFilePath": "D:\\AdvanceProject\\DocConvert\\Backend\\Tools\\PdfToMarkdown\\PdfToMarkdown.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\nilsi\\.nuget\\packages\\pdfpig\\0.1.14\\pdfpig.0.1.14.nupkg.sha512"
+  ],
+  "logs": []
+}
