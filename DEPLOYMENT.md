@@ -12,8 +12,9 @@ The UI and API have separate CI and CD workflows:
 CI checks the frontend build, builds the API, and runs the backend test
 projects. After the checks pass, each CI workflow builds and pushes its image
 to GitHub Container Registry (GHCR), tagged with the workflow commit SHA and
-`latest`. Each CD workflow deploys the existing image for its selected commit
-SHA and updates only that service on the Linux host; it does not build an image.
+`latest`. UI CD runs UI CI first to publish the selected commit's image.
+API CD deploys an existing image for its selected commit SHA. Each CD workflow
+updates only its own service on the Linux host.
 
 `Backend/Testcase/api.Tests` is not included in API CI because its tests target
 an older `IImageToPdfService` and controller API and currently do not compile.
@@ -52,12 +53,12 @@ must use the same OS and architecture.
 
 ## Deploy
 
-Start **Actions > UI CI > Run workflow** or **Actions > API CI > Run workflow**
-and select the branch to build. After that CI run succeeds, start the matching
-**UI CD** or **API CD** workflow for the same commit. If the branch has moved
-since CI ran, build the new commit before deploying it; CD fails if its image
-has not been pushed. The UI image job uses the `Production` environment to
-access its build variables.
+Start **Actions > UI CD > Run workflow** and select the branch to build and
+deploy. For the API, start **Actions > API CI > Run workflow** and select the
+branch to build. After CI succeeds, start **API CD** for the same commit. If the
+branch has moved since API CI ran, build the new commit before deploying it;
+API CD fails if its image has not been pushed. The UI image job uses the
+`Production` environment to access its build variables.
 
 On the first deployment, run **API CD** before **UI CD** so the UI's `/api` proxy can
 reach the backend. Each workflow uploads `compose.yaml` and the appropriate
