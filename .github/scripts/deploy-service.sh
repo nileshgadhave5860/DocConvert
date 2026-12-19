@@ -81,8 +81,8 @@ sshpass -e ssh "${ssh_options[@]}" "$remote" \
     echo "Docker is not installed or not available to the deploy user." >&2
     exit 1
   fi
-  if ! docker compose version >/dev/null 2>&1; then
-    echo "Docker Compose plugin is unavailable to the deploy user. Install it on the deployment host and verify docker compose version." >&2
+  if ! docker compose version >/dev/null 2>&1 && ! command -v docker-compose >/dev/null 2>&1; then
+    echo "Docker Compose is unavailable to the deploy user. Install the Docker Compose plugin or standalone command on the deployment host." >&2
     exit 1
   fi'
 sshpass -e ssh "${ssh_options[@]}" "$remote" "mkdir -p '$DEPLOY_PATH'"
@@ -90,4 +90,12 @@ sshpass -e scp "${ssh_options[@]}" compose.yaml "$remote:$DEPLOY_PATH/compose.ya
 sshpass -e scp "${ssh_options[@]}" "$env_file" "$remote:$DEPLOY_PATH/.env"
 
 printf '%s' "$GHCR_TOKEN" | sshpass -e ssh "${ssh_options[@]}" "$remote" \
-  "docker login ghcr.io --username '$GHCR_USER' --password-stdin && cd '$DEPLOY_PATH' && docker compose pull '$service' && docker compose up -d --no-deps '$service'"
+  "if docker compose version >/dev/null 2>&1; then
+    compose() { docker compose \"\$@\"; }
+  elif command -v docker-compose >/dev/null 2>&1; then
+    compose() { docker-compose \"\$@\"; }
+  else
+    echo \"Docker Compose is unavailable to the deploy user.\" >&2
+    exit 1
+  fi
+  docker login ghcr.io --username '$GHCR_USER' --password-stdin && cd '$DEPLOY_PATH' && compose pull '$service' && compose up -d --no-deps '$service'"
