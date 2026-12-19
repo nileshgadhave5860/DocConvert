@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("wordtopdf")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a8466fa79f869a2098b46b01386b13e3eea3482f")]
 [assembly: System.Reflection.AssemblyProductAttribute("wordtopdf")]
 [assembly: System.Reflection.AssemblyTitleAttribute("wordtopdf")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

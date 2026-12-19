@@ -10,21 +10,20 @@ case "$service" in
     ;;
 esac
 
-: "${DEPLOY_HOST:?Set the DEPLOY_HOST Actions variable}"
-: "${DEPLOY_USER:?Set the DEPLOY_USER Actions variable}"
-: "${DEPLOY_PATH:?Set the DEPLOY_PATH Actions variable}"
-: "${DEPLOY_SSH_KEY:?Set the DEPLOY_SSH_KEY Actions secret}"
-: "${DEPLOY_KNOWN_HOSTS:?Set the DEPLOY_KNOWN_HOSTS Actions secret}"
+: "${SSH_HOST:?Set the SSH_HOST Actions secret}"
+: "${SSH_USER:?Set the SSH_USER Actions secret}"
+: "${SSH_PASSWORD:?Set the SSH_PASSWORD Actions secret}"
+: "${DEPLOY_PATH:?Set the API_DEPLOY_PATH or WEB_DEPLOY_PATH Actions variable}"
 : "${GHCR_TOKEN:?GitHub Container Registry token is required}"
 : "${GHCR_USER:?GitHub Container Registry username is required}"
 : "${IMAGE_TAG:?Image tag is required}"
 
-[[ "$DEPLOY_HOST" =~ ^[A-Za-z0-9.-]+$ ]] || {
-  echo "DEPLOY_HOST must be a hostname or IPv4 address."
+[[ "$SSH_HOST" =~ ^[A-Za-z0-9.-]+$ ]] || {
+  echo "SSH_HOST must be a hostname or IPv4 address."
   exit 1
 }
-[[ "$DEPLOY_USER" =~ ^[A-Za-z_][A-Za-z0-9_-]*$ ]] || {
-  echo "DEPLOY_USER contains unsupported characters."
+[[ "$SSH_USER" =~ ^[A-Za-z_][A-Za-z0-9_-]*$ ]] || {
+  echo "SSH_USER contains unsupported characters."
   exit 1
 }
 [[ "$DEPLOY_PATH" =~ ^/[A-Za-z0-9._/-]+$ ]] || {
@@ -58,14 +57,8 @@ else
   frontend_tag="$IMAGE_TAG"
 fi
 
-key_file="$RUNNER_TEMP/docconvert-deploy-key"
-known_hosts_file="$RUNNER_TEMP/docconvert-known-hosts"
 env_file="$RUNNER_TEMP/docconvert.env"
-trap 'rm -f "$key_file" "$known_hosts_file" "$env_file"' EXIT
-
-printf '%s\n' "$DEPLOY_SSH_KEY" > "$key_file"
-printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts_file"
-chmod 600 "$key_file" "$known_hosts_file"
+trap 'rm -f "$env_file"' EXIT
 
 printf 'BACKEND_IMAGE=%s:%s\nFRONTEND_IMAGE=%s:%s\nBACKEND_HOST_PORT=%s\nFRONTEND_HOST_PORT=%s\n' \
   "$backend_image" "$backend_tag" \
@@ -73,17 +66,19 @@ printf 'BACKEND_IMAGE=%s:%s\nFRONTEND_IMAGE=%s:%s\nBACKEND_HOST_PORT=%s\nFRONTEN
   "$BACKEND_HOST_PORT" "$FRONTEND_HOST_PORT" > "$env_file"
 
 ssh_options=(
-  -i "$key_file"
-  -o BatchMode=yes
-  -o IdentitiesOnly=yes
-  -o StrictHostKeyChecking=yes
-  -o "UserKnownHostsFile=$known_hosts_file"
+  -o StrictHostKeyChecking=accept-new
 )
-remote="$DEPLOY_USER@$DEPLOY_HOST"
+remote="$SSH_USER@$SSH_HOST"
 
-ssh "${ssh_options[@]}" "$remote" "mkdir -p '$DEPLOY_PATH'"
-scp "${ssh_options[@]}" compose.yaml "$remote:$DEPLOY_PATH/compose.yaml"
-scp "${ssh_options[@]}" "$env_file" "$remote:$DEPLOY_PATH/.env"
+if ! command -v sshpass >/dev/null 2>&1; then
+  sudo apt-get update -qq
+  sudo apt-get install -y -qq sshpass
+fi
 
-printf '%s' "$GHCR_TOKEN" | ssh "${ssh_options[@]}" "$remote" \
+export SSHPASS="$SSH_PASSWORD"
+sshpass -e ssh "${ssh_options[@]}" "$remote" "mkdir -p '$DEPLOY_PATH'"
+sshpass -e scp "${ssh_options[@]}" compose.yaml "$remote:$DEPLOY_PATH/compose.yaml"
+sshpass -e scp "${ssh_options[@]}" "$env_file" "$remote:$DEPLOY_PATH/.env"
+
+printf '%s' "$GHCR_TOKEN" | sshpass -e ssh "${ssh_options[@]}" "$remote" \
   "docker login ghcr.io --username '$GHCR_USER' --password-stdin && cd '$DEPLOY_PATH' && docker compose pull '$service' && docker compose up -d --no-deps '$service'"

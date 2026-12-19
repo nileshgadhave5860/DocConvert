@@ -1,5 +1,5 @@
 server {
-    server_name api.docconvert.mastercode.in;
+    server_name apidocconvert.mastercode.in;
     client_max_body_size 500m;
 
     location / {
@@ -14,15 +14,15 @@ server {
     }
 
     listen 443 ssl;
-    ssl_certificate /etc/letsencrypt/live/api.docconvert.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/api.docconvert.example.com/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/apidocconvert.mastercode.in/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/apidocconvert.mastercode.in/privkey.pem;
     include /etc/letsencrypt/options-ssl-nginx.conf;
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
 }
 
 server {
     listen 80;
-    server_name api.docconvert.mastercode.in;
+    server_name apidocconvert.mastercode.in;
 
     location ^~ /.well-known/acme-challenge/ {
         root /var/www/letsencrypt;

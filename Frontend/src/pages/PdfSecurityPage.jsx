@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { readJsonResponse } from '../api';
+import { apiUrl, readJsonResponse } from '../api';
 
 export default function PdfSecurityPage({ action }) {
   const [file, setFile] = useState(null);
@@ -49,7 +49,7 @@ export default function PdfSecurityPage({ action }) {
       const form = new FormData();
       form.append('file', file);
       form.append('password', password);
-      const response = await fetch(`/api/PdfSecurity/${action}`, { method: 'POST', body: form, signal: controller.signal });
+      const response = await fetch(apiUrl(`/api/PdfSecurity/${action}`), { method: 'POST', body: form, signal: controller.signal });
       if (!response.ok) await readJsonResponse(response);
       if ((response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== 'application/pdf')
         throw new Error('The server did not return a PDF.');

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { readJsonResponse } from '../api';
+import { apiUrl, readJsonResponse } from '../api';
 
 const configs = {
   compress: { title: 'Compress PDF', description: 'Compress PDF structures without changing page content. Some files cannot be made smaller.', note: 'Requires qpdf configured on the backend. Password-protected PDFs are not supported.', endpoint: 'PdfOptimize/compress', filename: 'compressed.pdf' },
@@ -49,7 +49,7 @@ export default function PdfOptimizePage({ action }) {
     try {
       const form = new FormData();
       form.append('file', file);
-      const response = await fetch(`/api/${config.endpoint}`, { method: 'POST', body: form, signal: controller.signal });
+      const response = await fetch(apiUrl(`/api/${config.endpoint}`), { method: 'POST', body: form, signal: controller.signal });
       if (!response.ok) await readJsonResponse(response);
       if ((response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== 'application/pdf')
         throw new Error('The server did not return a PDF.');

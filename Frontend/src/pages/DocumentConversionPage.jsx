@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { readJsonResponse } from '../api';
+import { apiUrl, readJsonResponse } from '../api';
 
 const maxFileBytes = 500 * 1024 * 1024;
 
@@ -30,7 +30,7 @@ export default function DocumentConversionPage({ config }) {
 
     async function checkStatus() {
       try {
-        const response = await fetch(`/api/${config.controller}/status/${encodeURIComponent(job)}`, { signal: controller.signal });
+        const response = await fetch(apiUrl(`/api/${config.controller}/status/${encodeURIComponent(job)}`), { signal: controller.signal });
         const result = await readJsonResponse(response);
         if (!['processing', 'completed', 'failed'].includes(result.status) ||
             !Number.isInteger(result.percentage) || result.percentage < 0 || result.percentage > 100 ||
@@ -81,7 +81,7 @@ export default function DocumentConversionPage({ config }) {
     try {
       const form = new FormData();
       form.append(config.fieldName, selected[0]);
-      const response = await fetch(`/api/${config.controller}/upload`, {
+      const response = await fetch(apiUrl(`/api/${config.controller}/upload`), {
         method: 'POST', body: form, signal: controller.signal,
       });
       const result = await readJsonResponse(response);
@@ -108,7 +108,7 @@ export default function DocumentConversionPage({ config }) {
     request.current = controller;
     try {
       if (!archiveUrl.current) {
-        const response = await fetch(`/api/${config.controller}/download/${encodeURIComponent(job)}`, { signal: controller.signal });
+        const response = await fetch(apiUrl(`/api/${config.controller}/download/${encodeURIComponent(job)}`), { signal: controller.signal });
         if (!response.ok) await readJsonResponse(response);
         if ((response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== config.contentType) {
           throw new Error(`The server did not return a ${config.outputName} file.`);

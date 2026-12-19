@@ -10,6 +10,7 @@ const proxy = {
 
 export default defineConfig({
   plugins: [react()],
+  envPrefix: ['VITE_', 'REACT_APP_'],
   server: { proxy },
   preview: { proxy },
 });

@@ -14,6 +14,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: Production
     timeout-minutes: 30
     steps:
       - name: Check out source
@@ -42,6 +43,8 @@ jobs:
           context: ./Frontend
           file: ./Frontend/Dockerfile
           push: true
+          build-args: |
+            REACT_APP_API_BASE_URL=${{ vars.REACT_APP_API_BASE_URL }}
           tags: |
             ${{ steps.image.outputs.name }}:${{ github.sha }}
             ${{ steps.image.outputs.name }}:latest
@@ -49,13 +52,12 @@ jobs:
       - name: Deploy UI
         shell: bash
         env:
-          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-          FRONTEND_HOST_PORT: ${{ vars.FRONTEND_HOST_PORT }}
-          BACKEND_HOST_PORT: ${{ vars.BACKEND_HOST_PORT }}
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ vars.WEB_DEPLOY_PATH }}
+          FRONTEND_HOST_PORT: ${{ vars.UI_HOST_PORT }}
+          BACKEND_HOST_PORT: ${{ vars.API_HOST_PORT }}
           GHCR_TOKEN: ${{ github.token }}
           GHCR_USER: ${{ github.actor }}
           IMAGE_TAG: ${{ github.sha }}

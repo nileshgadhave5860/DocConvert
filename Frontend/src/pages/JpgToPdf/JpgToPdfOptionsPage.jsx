@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, Image, Plus, RectangleHorizontal, RectangleVertical } from 'lucide-react';
-import { readJsonResponse } from '../../api';
+import { apiUrl, readJsonResponse } from '../../api';
 import { areValidJpgFiles, uploadImageFiles } from '../../imageUpload';
 
 async function getProgress(response) {
@@ -35,7 +35,7 @@ export default function JpgToPdfOptionsPage({ upload, onImagesAdded, conversion,
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const response = await fetch(`/api/ImageToPdf/status/${encodeURIComponent(upload.id)}`, { signal: controller.signal });
+        const response = await fetch(apiUrl(`/api/ImageToPdf/status/${encodeURIComponent(upload.id)}`), { signal: controller.signal });
         const progress = await getProgress(response);
         if (!controller.signal.aborted) updateConversion(progress);
       } catch (statusFailure) {
@@ -51,7 +51,7 @@ export default function JpgToPdfOptionsPage({ upload, onImagesAdded, conversion,
     setStatusError('');
     updateConversion({ phase: 'starting', percentage: 0 });
     try {
-      const response = await fetch(`/api/ImageToPdf/convert/${encodeURIComponent(upload.id)}`, { method: 'POST' });
+      const response = await fetch(apiUrl(`/api/ImageToPdf/convert/${encodeURIComponent(upload.id)}`), { method: 'POST' });
       updateConversion(await getProgress(response));
     } catch (conversionFailure) {
       updateConversion({ phase: 'unknown', percentage: 0 });

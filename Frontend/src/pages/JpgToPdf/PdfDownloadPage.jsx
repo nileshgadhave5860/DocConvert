@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Download, Files, Layers2, Minimize2, ShieldCheck } from 'lucide-react';
-import { readJsonResponse } from '../../api';
+import { apiUrl, readJsonResponse } from '../../api';
 
 export default function PdfDownloadPage({ upload, conversion, onBack }) {
   const [downloading, setDownloading] = useState(false);
@@ -22,7 +22,7 @@ export default function PdfDownloadPage({ upload, conversion, onBack }) {
     request.current = controller;
     try {
       if (!pdfUrl.current) {
-        const response = await fetch(`/api/ImageToPdf/download/${encodeURIComponent(upload.id)}`, { signal: controller.signal });
+        const response = await fetch(apiUrl(`/api/ImageToPdf/download/${encodeURIComponent(upload.id)}`), { signal: controller.signal });
         if (!response.ok) await readJsonResponse(response);
         if (!(response.headers.get('content-type') || '').toLowerCase().startsWith('application/pdf')) {
           throw new Error('The server did not return a PDF file.');

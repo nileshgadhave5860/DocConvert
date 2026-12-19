@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { readJsonResponse } from '../api';
+import { apiUrl, readJsonResponse } from '../api';
 
 const tools = {
   merge: { title: 'Merge PDF', description: 'Combine PDFs in the order shown below.' },
@@ -52,7 +52,7 @@ export default function PdfOperationsPage({ operation }) {
     try {
       const form = new FormData();
       selected.forEach((file) => form.append('files', file));
-      const response = await fetch('/api/PdfOperations/inspect', { method: 'POST', body: form, signal: controller.signal });
+      const response = await fetch(apiUrl('/api/PdfOperations/inspect'), { method: 'POST', body: form, signal: controller.signal });
       const data = await readJsonResponse(response);
       if (!Array.isArray(data.pageCounts) || data.pageCounts.length !== selected.length ||
           data.pageCounts.some((count) => !Number.isInteger(count) || count < 1)) {
@@ -107,7 +107,7 @@ export default function PdfOperationsPage({ operation }) {
       if (action === 'organize') form.append('pages', JSON.stringify(pages.map((page) => ({
         fileIndex: files.findIndex((item) => item.id === page.fileId), pageNumber: page.pageNumber,
       }))));
-      const response = await fetch(`/api/PdfOperations/${action}`, { method: 'POST', body: form, signal: controller.signal });
+      const response = await fetch(apiUrl(`/api/PdfOperations/${action}`), { method: 'POST', body: form, signal: controller.signal });
       if (!response.ok) await readJsonResponse(response);
       const zip = action === 'split';
       const expected = zip ? 'application/zip' : 'application/pdf';
