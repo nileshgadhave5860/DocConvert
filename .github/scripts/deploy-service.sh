@@ -108,3 +108,13 @@ sshpass -e scp "${ssh_options[@]}" "$env_file" "$remote:$DEPLOY_PATH/.env"
 
 printf '%s' "$GHCR_TOKEN" | sshpass -e ssh "${ssh_options[@]}" "$remote" \
   "docker login ghcr.io --username '$GHCR_USER' --password-stdin && cd '$DEPLOY_PATH' && $compose_command pull '$service' && $compose_command up -d --no-deps '$service'"
+
+if [[ "$service" == backend ]]; then
+  host_port="$BACKEND_HOST_PORT"
+else
+  host_port="$FRONTEND_HOST_PORT"
+fi
+nginx_template="$DEPLOY_PATH/.nginx-$service.conf"
+sshpass -e scp "${ssh_options[@]}" "nginx/$service" "$remote:$nginx_template"
+sshpass -e ssh "${ssh_options[@]}" "$remote" \
+  "bash -s -- '$service' '$host_port' '$nginx_template'" < .github/scripts/configure-nginx.sh

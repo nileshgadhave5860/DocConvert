@@ -35,17 +35,16 @@ Add these repository secrets:
 | Secret | Description |
 | --- | --- |
 | `SSH_HOST` | VPS hostname or IPv4 address |
-| `SSH_USER` | SSH user with permission to run Docker |
+| `SSH_USER` | Root SSH user with permission to run Docker and configure Nginx |
 | `SSH_PASSWORD` | Password for the SSH user |
 
 The workflow uses SSH's `accept-new` host-key policy and its automatically
 provided `GITHUB_TOKEN` to push to GHCR and authenticate the VPS when it pulls
 the private images; no separate registry token is needed.
 
-The VPS must have Docker Engine. The deploy user must be able to run Docker
-without an interactive
-password prompt. Containers bind only to `127.0.0.1`, leaving public TLS
-termination to host Nginx.
+The VPS must have Docker Engine and a running, systemd-managed Nginx installation
+with `sites-available` and `sites-enabled` directories. Containers bind only to
+`127.0.0.1`, leaving public TLS termination to host Nginx.
 
 If the Docker Compose plugin is unavailable on the VPS, the workflow copies the
 runner's Compose executable into the deployment directory. The runner and VPS
@@ -64,8 +63,13 @@ On the first deployment, run **API CD** before **UI CD** so the UI's `/api` prox
 reach the backend. Each workflow uploads `compose.yaml` and the appropriate
 image tags to the shared deployment directory, then restarts only its own service.
 
-Install the host Nginx examples from [`nginx/frontend`](nginx/frontend) and
-[`nginx/backend`](nginx/backend) separately. Replace their example domains
-with your real hostnames and provision the matching Certbot certificates
-before enabling the SSL configurations. If you change either host-port
-variable, update the corresponding Nginx `proxy_pass` port as well.
+Each CD workflow installs and enables its own Nginx site from
+[`nginx/frontend`](nginx/frontend) or [`nginx/backend`](nginx/backend), using
+the corresponding host-port variable. Before deploying, provision existing
+Certbot certificates for `docconvert.mastercode.in` and
+`apidocconvert.mastercode.in`, including Certbot's Nginx SSL options and DH
+parameters. The workflows create `docconvert-frontend` or `docconvert-backend`
+only if missing, enable the site, check the configuration and reload Nginx.
+Existing site files are left unchanged, so update them manually if their proxy
+ports need to change. An invalid configuration or failed reload removes only
+the site files or links created during that deployment.
