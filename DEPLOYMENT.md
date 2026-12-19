@@ -45,7 +45,8 @@ pulls the private images; no separate registry token is needed.
 
 The VPS must have Docker Engine and either the Docker Compose plugin or the
 standalone `docker-compose` command installed. The
-deploy user must be able to run `docker compose` without an interactive
+deploy user must be able to run `docker` and at least one Compose command
+without an interactive
 password prompt. Containers bind only to `127.0.0.1`, leaving public TLS
 termination to host Nginx.
 
