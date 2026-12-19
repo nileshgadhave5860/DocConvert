@@ -10,7 +10,7 @@ import {
 import JpgToPdfPage from './pages/JpgToPdf/JpgToPdfPage';
 import JpgToPdfOptionsPage from './pages/JpgToPdf/JpgToPdfOptionsPage';
 import PdfDownloadPage from './pages/JpgToPdf/PdfDownloadPage';
-import PdfToJpgPage from './pages/PdfToJpg/PdfToJpgPage';
+import PdfToJpgPage from './pages/pdftojpg/PdfToJpgPage';
 import WordToPdfPage from './pages/WordToPdf/WordToPdfPage';
 import PdfToWordPage from './pages/PdfToWord/PdfToWordPage';
 import DocumentConversionPage from './pages/DocumentConversionPage';
