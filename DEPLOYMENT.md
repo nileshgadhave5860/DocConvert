@@ -4,16 +4,16 @@ The UI and API have separate CI and CD workflows:
 
 | Workflow | Runs when |
 | --- | --- |
-| `UI CI` | Push or pull request to `main` affecting `Frontend/` |
-| `API CI` | Push or pull request to `main` affecting `Backend/` |
+| `UI CI` | Started manually from the Actions tab |
+| `API CI` | Started manually from the Actions tab |
 | `UI CD` | Started manually from the Actions tab |
 | `API CD` | Started manually from the Actions tab |
 
 CI checks the frontend build, builds the API, and runs the backend test
-projects. Each CD workflow builds and pushes only its own image to GitHub
-Container Registry (GHCR), then updates only that service on the Linux host.
-Images are tagged with the workflow commit SHA and `latest`; deployments use
-the commit SHA.
+projects. After the checks pass, each CI workflow builds and pushes its image
+to GitHub Container Registry (GHCR), tagged with the workflow commit SHA and
+`latest`. Each CD workflow deploys the existing image for its selected commit
+SHA and updates only that service on the Linux host; it does not build an image.
 
 `Backend/Testcase/api.Tests` is not included in API CI because its tests target
 an older `IImageToPdfService` and controller API and currently do not compile.
@@ -53,9 +53,14 @@ must use the same OS and architecture.
 
 ## Deploy
 
-After CI passes, start **Actions > UI CD > Run workflow** or
-**Actions > API CD > Run workflow** and select the branch to deploy. On the
-first deployment, run **API CD** before **UI CD** so the UI's `/api` proxy can
+Start **Actions > UI CI > Run workflow** or **Actions > API CI > Run workflow**
+and select the branch to build. After that CI run succeeds, start the matching
+**UI CD** or **API CD** workflow for the same commit. If the branch has moved
+since CI ran, build the new commit before deploying it; CD fails if its image
+has not been pushed. The UI image job uses the `Production` environment to
+access its build variables.
+
+On the first deployment, run **API CD** before **UI CD** so the UI's `/api` proxy can
 reach the backend. Each workflow uploads `compose.yaml` and the appropriate
 image tags to the shared deployment directory, then restarts only its own service.
 
