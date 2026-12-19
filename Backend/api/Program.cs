@@ -26,6 +26,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins("https://docconvert.mastercode.in")
+            .AllowAnyMethod()
+            .AllowAnyHeader()));
 builder.Services.AddSingleton<IPdfOperations, PdfOperations>();
 builder.Services.AddSingleton<IPdfSecurity, PdfSecurity>();
 builder.Services.AddSingleton<IPdfSign, PdfSign>();
@@ -79,6 +84,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Frontend");
 app.MapControllers();
 
 

@@ -1,0 +1,7 @@
+# .NET build outputs and test results
+**/bin/
+**/obj/
+**/TestResults/
+
+# Visual Studio local settings
+.vs/
