@@ -43,13 +43,15 @@ against a trusted source before saving it. The workflow uses its automatically
 provided `GITHUB_TOKEN` to push to GHCR and to authenticate the VPS when it
 pulls the private images; no separate registry token is needed.
 
-The VPS must have Docker Engine and the Docker Compose plugin installed. The
-deploy user must be able to run `docker compose` without an interactive
+The VPS must have Docker Engine and either the Docker Compose plugin or the
+standalone `docker-compose` command installed. The
+deploy user must be able to run `docker` and at least one Compose command
+without an interactive
 password prompt. Containers bind only to `127.0.0.1`, leaving public TLS
 termination to host Nginx.
 
-If deployment reports that the Docker Compose plugin is unavailable, install
-it on the VPS, not the GitHub Actions runner. For Ubuntu with Docker's official
+If neither Compose command is available to the deploy user, install Compose on
+the VPS, not the GitHub Actions runner. For Ubuntu with Docker's official
 APT repository configured, run:
 
 ```sh
@@ -58,9 +60,9 @@ sudo apt-get install docker-compose-plugin
 docker compose version
 ```
 
-Verify `docker compose version` as the SSH deploy user as well. If the package
-is unavailable or the host uses another distribution, follow Docker's
-[Compose plugin installation instructions](https://docs.docker.com/compose/install/linux/).
+Verify `docker compose version` or `docker-compose --version` as the SSH deploy
+user. If the package is unavailable or the host uses another distribution,
+follow Docker's [Compose installation instructions](https://docs.docker.com/compose/install/linux/).
 
 ## Deploy
 
