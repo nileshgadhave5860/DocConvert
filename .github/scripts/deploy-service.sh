@@ -76,18 +76,35 @@ if ! command -v sshpass >/dev/null 2>&1; then
 fi
 
 export SSHPASS="$SSH_PASSWORD"
-sshpass -e ssh "${ssh_options[@]}" "$remote" \
+compose_mode="$(sshpass -e ssh "${ssh_options[@]}" "$remote" \
   'if ! command -v docker >/dev/null 2>&1; then
     echo "Docker is not installed or not available to the deploy user." >&2
     exit 1
   fi
-  if ! docker compose version >/dev/null 2>&1; then
-    echo "Docker Compose plugin is unavailable to the deploy user. Install it on the deployment host and verify docker compose version." >&2
-    exit 1
-  fi'
+  if docker compose version >/dev/null 2>&1; then
+    echo plugin
+  else
+    uname -sm
+  fi')"
 sshpass -e ssh "${ssh_options[@]}" "$remote" "mkdir -p '$DEPLOY_PATH'"
+compose_command="docker compose"
+if [[ "$compose_mode" != plugin ]]; then
+  if [[ "$compose_mode" != "$(uname -sm)" ]]; then
+    echo "Cannot copy Docker Compose: runner and deployment host platforms differ." >&2
+    exit 1
+  fi
+  compose_binary="$(docker info --format '{{range .ClientInfo.Plugins}}{{if eq .Name "compose"}}{{.Path}}{{end}}{{end}}')"
+  if [[ ! -f "$compose_binary" ]]; then
+    echo "Docker Compose is unavailable on the runner." >&2
+    exit 1
+  fi
+  sshpass -e scp "${ssh_options[@]}" "$compose_binary" "$remote:$DEPLOY_PATH/.docker-compose"
+  sshpass -e ssh "${ssh_options[@]}" "$remote" \
+    "chmod 755 '$DEPLOY_PATH/.docker-compose' && '$DEPLOY_PATH/.docker-compose' version"
+  compose_command="./.docker-compose"
+fi
 sshpass -e scp "${ssh_options[@]}" compose.yaml "$remote:$DEPLOY_PATH/compose.yaml"
 sshpass -e scp "${ssh_options[@]}" "$env_file" "$remote:$DEPLOY_PATH/.env"
 
 printf '%s' "$GHCR_TOKEN" | sshpass -e ssh "${ssh_options[@]}" "$remote" \
-  "docker login ghcr.io --username '$GHCR_USER' --password-stdin && cd '$DEPLOY_PATH' && docker compose pull '$service' && docker compose up -d --no-deps '$service'"
+  "docker login ghcr.io --username '$GHCR_USER' --password-stdin && cd '$DEPLOY_PATH' && $compose_command pull '$service' && $compose_command up -d --no-deps '$service'"

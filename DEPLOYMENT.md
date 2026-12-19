@@ -25,42 +25,31 @@ these repository variables:
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `DEPLOY_HOST` | Yes | VPS hostname or IPv4 address |
-| `DEPLOY_USER` | Yes | SSH user with permission to run Docker Compose |
-| `DEPLOY_PATH` | Yes | Absolute deployment directory, such as `/opt/docconvert` |
-| `FRONTEND_HOST_PORT` | No | Host loopback port for frontend; defaults to `7005` |
-| `BACKEND_HOST_PORT` | No | Host loopback port for API; defaults to `7006` |
+| `API_DEPLOY_PATH` | Yes | Absolute deployment directory, such as `/opt/docconvert` |
+| `WEB_DEPLOY_PATH` | Yes | Same directory as `API_DEPLOY_PATH`, so both services share a network |
+| `UI_HOST_PORT` | No | Host loopback port for frontend; defaults to `7005` |
+| `API_HOST_PORT` | No | Host loopback port for API; defaults to `7006` |
 
 Add these repository secrets:
 
 | Secret | Description |
 | --- | --- |
-| `DEPLOY_SSH_KEY` | Private SSH key authorized for `DEPLOY_USER` |
-| `DEPLOY_KNOWN_HOSTS` | Verified SSH host-key line(s) for `DEPLOY_HOST` |
+| `SSH_HOST` | VPS hostname or IPv4 address |
+| `SSH_USER` | SSH user with permission to run Docker |
+| `SSH_PASSWORD` | Password for the SSH user |
 
-Obtain the host key with `ssh-keyscan -H <host>` and verify its fingerprint
-against a trusted source before saving it. The workflow uses its automatically
-provided `GITHUB_TOKEN` to push to GHCR and to authenticate the VPS when it
-pulls the private images; no separate registry token is needed.
+The workflow uses SSH's `accept-new` host-key policy and its automatically
+provided `GITHUB_TOKEN` to push to GHCR and authenticate the VPS when it pulls
+the private images; no separate registry token is needed.
 
-The VPS must have Docker Engine and the Docker Compose plugin installed. The
-deploy user must be able to run `docker compose` without an interactive
+The VPS must have Docker Engine. The deploy user must be able to run Docker
+without an interactive
 password prompt. Containers bind only to `127.0.0.1`, leaving public TLS
 termination to host Nginx.
 
-If deployment reports that the Docker Compose plugin is unavailable, install
-it on the VPS, not the GitHub Actions runner. For Ubuntu with Docker's official
-APT repository configured, run:
-
-```sh
-sudo apt-get update
-sudo apt-get install docker-compose-plugin
-docker compose version
-```
-
-Verify `docker compose version` as the SSH deploy user as well. If the package
-is unavailable or the host uses another distribution, follow Docker's
-[Compose plugin installation instructions](https://docs.docker.com/compose/install/linux/).
+If the Docker Compose plugin is unavailable on the VPS, the workflow copies the
+runner's Compose executable into the deployment directory. The runner and VPS
+must use the same OS and architecture.
 
 ## Deploy
 
@@ -68,7 +57,7 @@ After CI passes, start **Actions > UI CD > Run workflow** or
 **Actions > API CD > Run workflow** and select the branch to deploy. On the
 first deployment, run **API CD** before **UI CD** so the UI's `/api` proxy can
 reach the backend. Each workflow uploads `compose.yaml` and the appropriate
-image tags to `DEPLOY_PATH`, then restarts only its own service.
+image tags to the shared deployment directory, then restarts only its own service.
 
 Install the host Nginx examples from [`nginx/frontend`](nginx/frontend) and
 [`nginx/backend`](nginx/backend) separately. Replace their example domains
