@@ -48,6 +48,20 @@ deploy user must be able to run `docker compose` without an interactive
 password prompt. Containers bind only to `127.0.0.1`, leaving public TLS
 termination to host Nginx.
 
+If deployment reports that the Docker Compose plugin is unavailable, install
+it on the VPS, not the GitHub Actions runner. For Ubuntu with Docker's official
+APT repository configured, run:
+
+```sh
+sudo apt-get update
+sudo apt-get install docker-compose-plugin
+docker compose version
+```
+
+Verify `docker compose version` as the SSH deploy user as well. If the package
+is unavailable or the host uses another distribution, follow Docker's
+[Compose plugin installation instructions](https://docs.docker.com/compose/install/linux/).
+
 ## Deploy
 
 After CI passes, start **Actions > UI CD > Run workflow** or

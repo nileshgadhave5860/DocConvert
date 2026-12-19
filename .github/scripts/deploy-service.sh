@@ -76,6 +76,15 @@ if ! command -v sshpass >/dev/null 2>&1; then
 fi
 
 export SSHPASS="$SSH_PASSWORD"
+sshpass -e ssh "${ssh_options[@]}" "$remote" \
+  'if ! command -v docker >/dev/null 2>&1; then
+    echo "Docker is not installed or not available to the deploy user." >&2
+    exit 1
+  fi
+  if ! docker compose version >/dev/null 2>&1; then
+    echo "Docker Compose plugin is unavailable to the deploy user. Install it on the deployment host and verify docker compose version." >&2
+    exit 1
+  fi'
 sshpass -e ssh "${ssh_options[@]}" "$remote" "mkdir -p '$DEPLOY_PATH'"
 sshpass -e scp "${ssh_options[@]}" compose.yaml "$remote:$DEPLOY_PATH/compose.yaml"
 sshpass -e scp "${ssh_options[@]}" "$env_file" "$remote:$DEPLOY_PATH/.env"
